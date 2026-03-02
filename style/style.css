@@ -1,0 +1,171 @@
+body{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    background: linear-gradient(to right, #3fffbf77, #ff63c360);
+}
+
+
+    /* Glass Card */
+.card{
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),inset 0 4px 20px 10px rgba(0, 0, 0, 0.178);
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.out-card{
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+ .my-text {
+  background: linear-gradient(245deg, #00c0c0, #ff00c8, #007bff);
+  background-size: 50% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+ 
+}
+ .my-text2 {
+  background: linear-gradient(245deg, #1300c0, #00b8be, #c702f8);
+  background-size: 50% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+ 
+}
+
+ .my-text3 {
+  background: linear-gradient(245deg, #ffffff, #00f7ff, #ffee00);
+  background-size: 50% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+ 
+}
+
+label{
+    background: linear-gradient(245deg, #4400ff, #ff00bf);
+  background-size: 50% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+
+.form-control {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: 
+        linear-gradient(white, rgb(252, 242, 242)) padding-box,
+        linear-gradient(135deg, #3fffbf77, #ff63c360) border-box;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.form-control:hover {
+    box-shadow: 0 0 10px rgba(255, 0, 157, 0.24);
+    transform: translateY(-2px);
+}
+
+/* Focus Effect */
+.form-control:focus {
+    outline: none;
+    box-shadow: 0 0 15px rgba(16, 242, 242, 0.6);
+    background: 
+        linear-gradient(#f8f9fa, #f8f9fa) padding-box,
+        linear-gradient(135deg, #00ffaa, #ff009d) border-box;
+}
+
+/* Active (when clicking) */
+.form-control:active {
+    transform: scale(0.98);
+}
+
+
+
+
+.form-select {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: 
+        linear-gradient(white, rgb(252, 242, 242)) padding-box,
+        linear-gradient(135deg, #3fffbf77, #ff63c360) border-box;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.form-select:hover {
+    box-shadow: 0 0 10px rgba(255, 0, 157, 0.24);
+    transform: translateY(-2px);
+}
+
+/* Focus Effect */
+.form-select:focus {
+    outline: none;
+    box-shadow: 0 0 15px rgba(16, 242, 242, 0.6);
+    background: 
+        linear-gradient(#f8f9fa, #f8f9fa) padding-box,
+        linear-gradient(135deg, #00ffaa, #ff009d) border-box;
+}
+
+/* Active (when clicking) */
+.form-select:active {
+    transform: scale(0.98);
+}
+
+
+.toast {
+  transform: translateX(120%);
+  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+  opacity: 0;
+}
+
+.toast.showing,
+.toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* 📱 Mobile Screen */
+@media screen and (max-width: 767px) {
+
+    table thead th {
+        font-size: 10px !important;
+        padding: 2px !important;
+    }
+
+    table tbody td {
+        font-size: 10px !important;
+        padding: 2px !important;
+    }
+
+}
