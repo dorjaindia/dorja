@@ -22,7 +22,7 @@
     
     <!-- Back Button -->
     <a href="index.html" class="btn btn-light btn-sm">
-      ⬅️ Back
+      <span style="font-size: larger;">←</span>
     </a>
 
     <h4 class="mb-0">Services</h4>
@@ -368,7 +368,7 @@ function displayServices(services){
     const escapedRemarks = (data.remarks || "").replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
     const card = document.createElement('div');
-    card.className = 'col-md-4 mb-3';
+    card.className = 'col-md-4 mb-2';
     card.innerHTML = `
       <div class="card shadow-sm h-100">
         <div class="card-body">
@@ -377,7 +377,7 @@ function displayServices(services){
             
             <!-- Three dots dropdown menu -->
             <div class="dropdown">
-              <button class="btn btn-link text-dark p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <button class="btn  text-dark p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <strong>⋮</strong>
               </button>
               <ul class="dropdown-menu dropdown-menu-end">

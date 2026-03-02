@@ -31,9 +31,33 @@
     <!-- Header: same as original, just changed title to "Estimates" (optional) -->
     <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
       <h4 class="mb-0">📋 All Estimates</h4>
-      <a href="index.html" class="btn btn-light btn-sm">
-        ✚ Create Estimate
-      </a>
+      <div class="dropdown">
+              <button class="btn btn-light text-dark py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <strong>⋮</strong>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a href="index.html" class="dropdown-item">
+                  ✚ Create Estimate
+                    </a>
+                </li>
+                <li>
+                 <a href="services.html" class="dropdown-item">
+                 👨🏻‍💻 Service
+                 </a>
+                </li>
+                <li>
+                 <a href="preset.html" class="dropdown-item">
+                 📦 Packages
+                 </a>
+                </li>
+                  <li class="nav-item mt-3">
+                  <a class="bg-danger text-light dropdown-item" onclick="logout()" href="#">
+                  【⏻】 Logout
+                </a>
+              </li>
+              </ul>
+            </div>
     </div>
 
     <div class="card-body">
@@ -54,6 +78,7 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <!-- make sure firebaseconfig.js sets up firebase (initializeApp) -->
 <script src="js/firebaseconfig.js"></script>
 
@@ -105,6 +130,7 @@
           const id = item.id;
           const clientName = item.client || 'Untitled Client';
           const duration = item.duration || '—';
+          const estimateID = item.estimateID;
           const grandTotal = item.grandTotal || '0';
           const updatedAtRaw = item.updatedAt;
           let formattedDate = 'Unknown';
@@ -134,7 +160,8 @@
                 <div class="d-flex align-items-center mb-1">
                   <div class="flex-grow-1">
                     <h6 class="card-title mb-0 my-text">${escapeHtml(clientName)} ₹ ${escapeHtml(grandTotal)}</h6>
-                    <small class="text-muted">ID: ${id.substring(0,6)}…</small><br>
+                    <small class="text-muted d-none">ID: ${id.substring()}</small>
+                    <small class="text-muted">ID: ${escapeHtml(estimateID)}</small><br>
                     <small class="text-muted">${escapeHtml(duration)}</small>
                   </div>
                 </div>
@@ -145,11 +172,11 @@
                   <div>
                     <button class="btn btn-sm btn-outline-primary me-1" 
                       onclick="openEstimate('${id}')">
-                      Open
+                      👁 <span class="d-none d-lg-inline">Open</span>
                     </button>
                     <button class="btn btn-sm btn-outline-danger" 
                       onclick="deleteEstimate('${id}')">
-                      Delete
+                      🗑️<span class="d-none d-lg-inline">Delete</span>
                     </button>
                   </div>
                 </div>

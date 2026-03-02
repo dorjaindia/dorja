@@ -39,22 +39,22 @@
               <ul class="dropdown-menu dropdown-menu-end">
                 <li>
                   <a href="estimate-list.html" class="dropdown-item">
-                  👁 View Estimate
+                  <span class="emoji">👁</span> View Estimate
                     </a>
                 </li>
                 <li>
                  <a href="services.html" class="dropdown-item">
-                 👨🏻‍💻 Service
+                 <span class="emoji">👨🏻‍💻</span> Service
                  </a>
                 </li>
                 <li>
                  <a href="preset.html" class="dropdown-item">
-                 📦 Packages
+                 <span class="emoji">📦</span> Packages
                  </a>
                 </li>
                   <li class="nav-item mt-3">
                   <a class="bg-danger text-light dropdown-item" onclick="logout()" href="#">
-                  【⏻】 Logout
+                  <span class="emoji">【⏻】</span> Logout
                 </a>
               </li>
               </ul>
@@ -65,10 +65,14 @@
 </div>
 
 <div class="card-body">
-
+  <div class="text-end">
+ <button class="button2" onclick="clearURLParams()">
+    <span class="emoji">✚</span> New
+  </button>
+  </div>
 <!-- Client + Package Toggle -->
 <div class="row align-items-end">
-
+  
   <!-- Client Name -->
   <div class="col-9 col-md-7">
     <label class="form-label">Estimate For (Mr/Ms)</label>
@@ -172,18 +176,16 @@
 
 <!-- Buttons -->
 <div class="text-center mt-3">
-  <button class="btn btn-primary" onclick="clearURLParams()">
-    ✚ New
-  </button>
+  
 
-  <button class="btn btn-success" id="saveEstimateBtn" onclick="saveEstimate()">
+  <button class="button1" id="saveEstimateBtn" onclick="saveEstimate()">
     <span class="spinner-border spinner-border-sm d-none" id="saveSpinner" role="status" aria-hidden="true"></span>
-    <span id="saveText">💾 Save <span class="d-none d-lg-inline">Estimate</span></span>
+    <span id="saveText"><span class="emoji">💾</span> <span class="d-none d-lg-inline">Estimate</span> Save</span>
   </button>
 
-  <button class="btn btn-success" id="generatePDFBtn" onclick="generatePDF()">
+  <button class="button1" id="generatePDFBtn" onclick="generatePDF()">
     <span class="spinner-border spinner-border-sm d-none" id="pdfSpinner" role="status" aria-hidden="true"></span>
-    <span id="pdfText">📄 <span class="d-none d-lg-inline">Generate </span>PDF</span>
+    <span id="pdfText"><span class="emoji">📄</span><span class="d-none d-lg-inline">Generate </span>PDF</span>
   </button>
 </div>
 
@@ -672,8 +674,8 @@ function saveEstimate() {
     grandTotal: document.getElementById("grandTotal").innerText,
     services: estimateData,
     estimateID: generatedEstimateID,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
+    createdAt: firebase.database.ServerValue.TIMESTAMP,
+    updatedAt: firebase.database.ServerValue.TIMESTAMP
   };
 
   estimateRef.set(data)
@@ -895,25 +897,11 @@ function clearURLParams() {
 }
 
 
-
-// Logout function
-// function logout() {
-//   firebase.auth().signOut()
-//     .then(() => {
-//       window.location.href = "login.html";
-//     })
-//     .catch((error) => {
-//       showToast("Logout failed: " + error.message);
-//     });
-// }
-
-
 function logout() {
   firebase.auth().signOut()
     .then(async () => {
 
       // 1️⃣ Clear Local & Session Storage
-      localStorage.clear();
       sessionStorage.clear();
 
       // 2️⃣ Clear IndexedDB (used by Firebase)
