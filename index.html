@@ -67,7 +67,7 @@
 <div class="card-body">
   <div class="text-end">
  <button class="button2" onclick="clearURLParams()">
-    <span class="emoji">✚</span> New
+    <span class="emoji">✚</span> New Estimate
   </button>
   </div>
 <!-- Client + Package Toggle -->
@@ -290,6 +290,7 @@ function loadAllServices(){
 }
 
 // ================= LOAD PACKAGE PRESET =================
+// ================= LOAD PACKAGE PRESET =================
 function loadPackagePreset(packageId) {
     if (!currentUser) {
         console.log("No current user");
@@ -331,40 +332,37 @@ function loadPackagePreset(packageId) {
         
         // Add services from package
         if (pkg.services && pkg.services.length > 0) {
+            const container = document.getElementById("estimateTable");
+            
             pkg.services.forEach(service => {
-                const container = document.getElementById("estimateTable");
-container.innerHTML = "";
-
-if (pkg.services && pkg.services.length > 0) {
-  pkg.services.forEach(service => {
-
-    const card = document.createElement("div");
-    card.className = "card  mb-2";
-
-    card.innerHTML = `
-      <div class="card-body d-flex justify-content-between align-items-center">
-        <div>
-          <h6 class="mb-1 my-text fw-bold">👨🏻‍💻 ${service.service} Qty: ${service.quantity || 1}</h6>
-          <small class="my-text2 fw-bold">${service.remarks || ""}</small>
-        </div>
-        <button class="btn btn-danger btn-sm"
-          onclick="deleteCard(this)">
-          🗑️<span class="d-none d-lg-inline">Delete</span>
-        </button>
-      </div>
-    `;
-
-    container.appendChild(card);
-
-    estimateData.push({
-      service: service.service,
-      qty: service.quantity || 1,
-      remarks: service.remarks || "",
-      serviceType: service.serviceType || ""
-    });
-  });
-}
-            })}
+                // Create card for each service
+                const card = document.createElement("div");
+                card.className = "card mb-2";
+                
+                card.innerHTML = `
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1 my-text fw-bold">👨🏻‍💻 ${service.service} Qty: ${service.quantity || 1}</h6>
+                            <small class="my-text2 fw-bold">${service.remarks || ""}</small>
+                        </div>
+                        <button class="btn btn-danger btn-sm"
+                            onclick="deleteCard(this)">
+                            🗑️<span class="d-none d-lg-inline">Delete</span>
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+                
+                // Add to estimateData array
+                estimateData.push({
+                    service: service.service,
+                    qty: service.quantity || 1,
+                    remarks: service.remarks || "",
+                    serviceType: service.serviceType || ""
+                });
+            });
+        }
         
         // Update grand total
         document.getElementById("grandTotal").innerText = grandTotal;

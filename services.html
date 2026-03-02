@@ -15,13 +15,13 @@
 
 <div class="container-fluid mt-1">
 <div class="card shadow">
-<div class="card-header bg-primary text-light d-flex justify-content-between align-items-center mb-3">
+<div class="card-header bg-primary text-light d-flex justify-content-between align-items-center mb-1">
 
   <!-- Left Section -->
-  <div class="d-flex align-items-center gap-2">
+  <div class="d-flex align-items-center">
     
     <!-- Back Button -->
-    <a href="index.html" class="btn btn-light btn-sm">
+    <a href="index.html" class="btn btn-light btn-sm me-2">
       <span style="font-size: larger;">←</span>
     </a>
 
@@ -30,31 +30,34 @@
 
   <!-- Right Section -->
   <div>
-    <button class="btn btn-light btn-sm me-2" onclick="openFilterSidebar()">
+    <button class="btn btn-light btn-sm " onclick="openFilterSidebar()">
       <i class="fas fa-filter"></i> Filter
     </button>
-    <button class="btn btn-success btn-sm" onclick="openAddModal()">
-      <i class="fas fa-plus"></i> Add 
-    </button>
+  
   </div>
 
 </div>
 
 <div class="card-body">
-
+  <div class="text-end mb-2">
+  <button class="button2" onclick="openAddModal()">
+      <span class="emoji">✚ </span> Add Services
+  </button>
+  </div>
 <!-- Search Bar (Quick Search) -->
-<div class="row mb-3">
-<div class="col-8 col-sm-9 col-md-6">
+<div class="row mb-2">
+<div class="col-9 col-sm-10 col-md-11">
 <div class="input-group">
 <span class="input-group-text"><i class="fas fa-search"></i></span>
 <input type="text" id="quickSearch" class="form-control" placeholder="Quick search..." onkeyup="quickSearch()">
 </div>
 </div>
-<div class="col-4 col-sm-3 col-md-6 text-end">
-<div class="d-inline-block bg-info text-white px-3 py-2 rounded" id="totalServicesCount" style="min-width: 50px; text-align: center;">
+<div class="col-1 col-sm-1 col-md-1 text-end">
+<div class="d-inline-block bg-primary text-white px-3 py-2 rounded" id="totalServicesCount" style="min-width: 50px; text-align: center;">
 <strong>0</strong>
 </div>
 </div>
+
 </div>
 
 <!-- Loading Spinner -->
