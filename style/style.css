@@ -142,6 +142,10 @@ label{
     transform: scale(0.98);
 }
 
+.form-select option {
+    background-color: #79ffd76c;
+    color: #333;
+}
 
 .toast {
   transform: translateX(120%);
@@ -155,6 +159,92 @@ label{
   opacity: 1;
 }
 
+
+
+/* From Uiverse.io by biswacpcode */ 
+.button1 {
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  border: none;
+  background: none;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #00bba2, #b80071);
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.226);
+}
+
+.button1::before {
+  margin-left: auto;
+}
+
+.button1::after, .button1::before {
+  content: '';
+  width: 0%;
+  height: 3px;
+  background: #ffffff;
+  display: block;
+  transition: 0.5s;
+}
+
+.button1:hover::after, .button1:hover::before {
+  width: 100%;
+}
+
+
+/* Smooth transition */
+.button1, .button2, .dropdown-item, .emoji {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.button1:hover .emoji,
+.button2:hover .emoji,
+.dropdown-item:hover .emoji{
+    animation: dance 0.6s ease infinite;
+}
+
+@keyframes dance {
+    0%   { transform: rotate(0deg) scale(1); }
+    25%  { transform: rotate(-15deg) scale(1.2); }
+    50%  { transform: rotate(15deg) scale(1.2); }
+    75%  { transform: rotate(-10deg) scale(1.1); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+
+
+.button2 {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  border: none;
+  background: none;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #0061bb, #0300b8);
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.226);
+}
+
+.button2::before {
+  margin-left: auto;
+}
+
+.button2::after, .button2::before {
+  content: '';
+  width: 0%;
+  height: 3px;
+  background: #ffffff;
+  display: block;
+  transition: 0.5s;
+}
+
+.button2:hover::after, .button2:hover::before {
+  width: 100%;
+}
+
 /* 📱 Mobile Screen */
 @media screen and (max-width: 767px) {
 
@@ -166,6 +256,14 @@ label{
     table tbody td {
         font-size: 10px !important;
         padding: 2px !important;
+    }
+
+    .button1 {
+        font-size: 16px;
+    }
+
+    .button2 {
+        font-size: 16px;
     }
 
 }
